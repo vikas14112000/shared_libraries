@@ -4,17 +4,5 @@ def call(String repoUrl, String branch = "main", String credentialsId = null) {
         error "repoUrl is required"
     }
 
-    checkout([
-        $class: 'GitSCM',
-        branches: [[name: "*/${branch}"]],
-        userRemoteConfigs: credentialsId ? [[
-            url: repoUrl,
-            credentialsId: credentialsId
-        ]] : [[
-            url: repoUrl
-        ]],
-        extensions: [
-            [$class: 'CloneOption', shallow: true, depth: 1]
-        ]
-    ])
+    git url: repoUrl, branch: branch, credentialsId: credentialsId
 }
